@@ -12,6 +12,11 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Local Moodle data and utilities outside the application.
+    "archive/**",
+    "data/**",
+    "scratch/**",
+    "test-moodle.ts",
   ]),
 ]);
 

@@ -1,5 +1,3 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
 # dependencies
 /node_modules
 /.pnp
@@ -30,7 +28,7 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# env files
 .env*
 
 # vercel
@@ -39,3 +37,15 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# moodle-util: personal data (credentials, archive history)
+/data/
+/archive/
+/scratch/
+/moodle-progress
+
+# Local development files excluded from the publication
+/flake.nix
+/flake.lock
+/test-moodle.ts
+/PROGRESS_MONITOR.md

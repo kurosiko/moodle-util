@@ -1,0 +1,17 @@
+[tools]
+bun = "latest"
+node = "latest"
+"npm:typescript" = "latest"
+
+[bootstrap.packages]
+"brew:r" = { os = "macos/arm64" }
+"brew:pandoc" = { os = "macos/arm64" }
+"apt:r-base-dev" = { os = "linux" }
+"apt:pandoc" = { os = "linux" }
+"winget:RProject.R" = { os = "windows" }
+"winget:JohnMacFarlane.Pandoc" = { os = "windows" }
+
+[tasks.setup-r]
+run = """Rscript -e 'p <- c("rmarkdown", "knitr", "plotrix", "mvtnorm"); lib <- path.expand("~/.local/share/R/library"); dir.create(lib, recursive=TRUE, showWarnings=FALSE); install.packages(setdiff(p, rownames(installed.packages(lib.loc=c(lib,.libPaths())))), lib=lib, repos="https://cloud.r-project.org")'"""
+[env]
+R_LIBS_USER = "~/.local/share/R/library"
